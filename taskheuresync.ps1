@@ -1,6 +1,6 @@
-# Script pour redémarrer le PC
+# Script pour redÃ©marrer le PC
 $scriptContent = @"
-# Redémarrage propre
+# RedÃ©marrage propre
 net start w32time
 w32tm /resync
 "@
@@ -8,22 +8,22 @@ w32tm /resync
 # Chemin du script
 $scriptPath = "C:\Scripts\timesync.ps1"
 
-# Créer le dossier si nécessaire
+# CrÃ©er le dossier si nÃ©cessaire
 if (!(Test-Path -Path "C:\Scripts")) {
-    New-Item -ItemType Directory -Path "C:\Scripts"
+Â  Â  New-Item -ItemType Directory -Path "C:\Scripts"
 }
 
-# Écrire le contenu du script
+# Ã‰crire le contenu du script
 Set-Content -Path $scriptPath -Value $scriptContent
 
-# Détails de la tâche planifiée
+# DÃ©tails de la tÃ¢che planifiÃ©e
 $action = New-ScheduledTaskAction -Execute "Powershell.exe" -Argument "-File `"$scriptPath`""
 $trigger = New-ScheduledTaskTrigger -Daily -At "10:00AM"
 $principal = New-ScheduledTaskPrincipal -UserId "SYSTEM" -LogonType ServiceAccount -RunLevel Highest
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -DontStopOnIdleEnd -RestartInterval (New-TimeSpan -Minutes 1) -RestartCount 3
 
-# Nom de la tâche
+# Nom de la tÃ¢che
 $taskName = "Synchronisation heure local"
 
-# Créer la tâche planifiée
+# CrÃ©er la tÃ¢che planifiÃ©e
 Register-ScheduledTask -Action $action -Trigger $trigger -Principal $principal -Settings $settings -TaskName $taskName
